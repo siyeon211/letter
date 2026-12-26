@@ -1,12 +1,24 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /letters/{letterId} {
-      // Only the designated administrator can list, read, create, edit, or delete letters.
-      // Friends retrieve one letter through the callable Cloud Function instead.
-      allow read, write: if request.auth != null
+    function isAdmin() {
+      return request.auth != null
         && request.auth.token.email == "smileyawn514@gmail.com"
         && request.auth.token.email_verified == true;
+    }
+
+    match /letters/{letterId} {
+      // Friends can fetch a specific letter by its birthday code.
+      // Listing and changing letter content remain admin-only.
+      allow get: if true;
+      allow list, create, delete: if isAdmin();
+
+      // Public clients may update only the read marker.
+      allow update: if isAdmin() || (
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['read', 'lastReadAt'])
+        && request.resource.data.read == true
+      );
     }
   }
 }
