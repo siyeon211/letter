@@ -24,9 +24,15 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {getFirestore,collection,doc,getDocs,setDoc,deleteDoc,query,orderBy} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 import {getFunctions,httpsCallable} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js";
+import {initializeAppCheck,ReCaptchaV3Provider} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app-check.js";
 const firebaseConfig={apiKey:"AIzaSyCwe6rYxIqByShBkk3MlAW1ALYnR5eHtIM",authDomain:"letter-9b000.firebaseapp.com",projectId:"letter-9b000",storageBucket:"letter-9b000.firebasestorage.app",messagingSenderId:"821775693105",appId:"1:821775693105:web:70e53488f1344773332c10"};
 const ADMIN_EMAIL="smileyawn514@gmail.com";
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),functions=getFunctions(app,"asia-northeast3");
+// Firebase Console > App Check에서 웹 앱에 reCAPTCHA v3를 등록한 뒤 발급된 사이트 키를 입력하세요.
+const RECAPTCHA_V3_SITE_KEY="PASTE_RECAPTCHA_V3_SITE_KEY_HERE";
+if(RECAPTCHA_V3_SITE_KEY!=="PASTE_RECAPTCHA_V3_SITE_KEY_HERE"){
+  initializeAppCheck(app,{provider:new ReCaptchaV3Provider(RECAPTCHA_V3_SITE_KEY),isTokenAutoRefreshEnabled:true});
+}
 const fetchLetter=httpsCallable(functions,"fetchLetterByBirthday");
 let letters=[],editingId=null;
 const $=id=>document.getElementById(id);
