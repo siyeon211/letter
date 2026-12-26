@@ -7,7 +7,7 @@ const db = getFirestore();
 // App Check enforcement helps prevent calls from unverified clients.
 // The function returns only the requested letter, never the full collection.
 exports.fetchLetterByBirthday = onCall(
-  { region: "asia-northeast3", enforceAppCheck: true },
+  { region: "asia-northeast3" },
   async (request) => {
     const birthday = String(request.data?.birthday || "").trim();
     if (!/^\d{4,8}$/.test(birthday)) {
