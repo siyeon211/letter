@@ -1,376 +1,46 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>연말 편지</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif;
-      background-color: #f6efe6;
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-      color: #3c342e;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-    .hidden { display: none !important; }
-    .screen { width: 100%; max-width: 720px; text-align: center; }
-
-    .bgm-btn {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      padding: 8px 14px;
-      border: none;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.9);
-      color: #4a3f35;
-      cursor: pointer;
-      font-size: 13px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-      z-index: 999;
-    }
-
-    .title-img {
-      max-width: 340px;
-      width: 90%;
-      height: auto;
-      margin-bottom: 14px;
-    }
-    .fallback-title {
-      font-size: 36px;
-      font-weight: 700;
-      margin-bottom: 14px;
-      color: #5c4636;
-    }
-    .subtitle { font-size: 18px; margin-bottom: 24px; color: #5c4f44; }
-    .input-box { display: flex; justify-content: center; gap: 8px; }
-    .input-box input {
-      padding: 12px 16px;
-      font-size: 16px;
-      border: 1px solid #d9cbb8;
-      border-radius: 10px;
-      width: 180px;
-      text-align: center;
-      background: #fffdf9;
-    }
-
-    button {
-      padding: 12px 18px;
-      font-size: 15px;
-      border: none;
-      border-radius: 10px;
-      background-color: #c89f82;
-      color: #fff;
-      cursor: pointer;
-    }
-    button:hover { background-color: #b48a6d; }
-    .back-btn { background-color: #8f8479; margin-top: 20px; }
-    .danger-btn { background-color: #c96f6f; }
-    .error-msg { color: #b84a4a; margin-top: 12px; min-height: 20px; font-size: 14px; }
-
-    .letter-card {
-      width: 100%;
-      min-height: 460px;
-      padding: 48px 36px;
-      border-radius: 16px;
-      background-color: rgba(255, 253, 249, 0.92);
-      background-size: cover;
-      background-position: center;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.15);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .letter-content {
-      white-space: pre-wrap;
-      text-align: left;
-      line-height: 1.8;
-      font-size: 16px;
-      margin: 24px 0;
-    }
-
-    .admin-box {
-      background: rgba(255, 253, 249, 0.96);
-      padding: 28px;
-      border-radius: 16px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
-      text-align: left;
-    }
-    .admin-desc { font-size: 14px; color: #6e6258; margin: 6px 0 18px; }
-    .admin-actions { display: flex; gap: 10px; margin-bottom: 18px; }
-    .admin-actions .back-btn { margin-top: 0; }
-    .letter-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
-    .letter-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 16px;
-      background: #f5eee4;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-    .letter-item:hover { background: #eadfce; }
-    .badge-read { font-size: 12px; padding: 4px 10px; border-radius: 12px; background: #89b08e; color: #fff; }
-    .badge-unread { font-size: 12px; padding: 4px 10px; border-radius: 12px; background: #b5a99c; color: #fff; }
-
-    .editor-box {
-      border-top: 1px solid #e0d6c8;
-      padding-top: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .editor-box label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
-    .editor-box input, .editor-box select, .editor-box textarea {
-      padding: 10px;
-      border: 1px solid #d5c7b5;
-      border-radius: 8px;
-      font-size: 14px;
-      font-family: inherit;
-    }
-    .editor-buttons { display: flex; gap: 10px; }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>연말 편지</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Pretendard","Apple SD Gothic Neo",sans-serif;background:#f6efe6;background-size:cover;background-position:center;background-attachment:fixed;color:#3c342e;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}.hidden{display:none!important}.screen{width:100%;max-width:720px;text-align:center}.bgm-btn{position:fixed;top:16px;right:16px;padding:8px 14px;border:0;border-radius:20px;background:#ffffffeb;color:#4a3f35;cursor:pointer;font-size:13px;z-index:999}.title-img{max-width:340px;width:90%;height:auto;margin-bottom:14px}.fallback-title{font-size:36px;font-weight:700;margin-bottom:14px;color:#5c4636}.subtitle{font-size:18px;margin-bottom:24px;color:#5c4f44}.input-box{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.input-box input{padding:12px 16px;font-size:16px;border:1px solid #d9cbb8;border-radius:10px;width:180px;text-align:center;background:#fffdf9}button{padding:12px 18px;font-size:15px;border:0;border-radius:10px;background:#c89f82;color:white;cursor:pointer}button:hover{background:#b48a6d}.back-btn{background:#8f8479;margin-top:20px}.danger-btn{background:#c96f6f}.error-msg{color:#b84a4a;margin-top:12px;min-height:20px;font-size:14px}.letter-card{width:100%;min-height:460px;padding:48px 36px;border-radius:16px;background-color:#fffdf9eb;background-size:cover;background-position:center;box-shadow:0 10px 28px #0002;display:flex;flex-direction:column;justify-content:space-between}.letter-content{white-space:pre-wrap;text-align:left;line-height:1.8;font-size:16px;margin:24px 0}.admin-box{background:#fffdf9f5;padding:28px;border-radius:16px;box-shadow:0 8px 24px #0001;text-align:left}.admin-desc{font-size:14px;color:#6e6258;margin:6px 0 18px}.admin-actions{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}.admin-actions .back-btn{margin-top:0}.letter-list{display:flex;flex-direction:column;gap:8px;margin-bottom:24px}.letter-item{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#f5eee4;border-radius:10px;cursor:pointer;gap:10px}.letter-item:hover{background:#eadfce}.badge-read,.badge-unread{font-size:12px;padding:4px 10px;border-radius:12px;color:white;white-space:nowrap}.badge-read{background:#89b08e}.badge-unread{background:#b5a99c}.editor-box{border-top:1px solid #e0d6c8;padding-top:20px;display:flex;flex-direction:column;gap:12px}.editor-box label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}.editor-box input,.editor-box select,.editor-box textarea,.login-input{padding:10px;border:1px solid #d5c7b5;border-radius:8px;font-size:14px;font-family:inherit}.editor-buttons{display:flex;gap:10px}.login-box{max-width:420px;margin:auto;background:#fffdf9f5;padding:28px;border-radius:16px;text-align:left}.login-box h2{margin-bottom:12px}.login-box label{display:flex;flex-direction:column;gap:7px;margin:12px 0}.login-input{width:100%}
+</style>
 </head>
 <body>
-  <audio id="bgm" src="bgm.mp3.mp3" loop></audio>
-  <button id="bgm-btn" class="bgm-btn" onclick="toggleBgm()">🎵 음악 켜기</button>
-
-  <div id="main-screen" class="screen">
-    <img src="title.png" alt="연말 편지" class="title-img"
-         onerror="this.style.display='none'; document.getElementById('fallback-title').style.display='block';" />
-    <h1 id="fallback-title" class="fallback-title" style="display:none;">🎄 연말 편지</h1>
-    <p class="subtitle">생일을 입력하여 편지를 여시오</p>
-    <div class="input-box">
-      <input type="text" id="pw-input" placeholder="예: 0315" maxlength="8"
-             onkeydown="if(event.key==='Enter') openLetter();" />
-      <button onclick="openLetter()">편지 열기</button>
-    </div>
-    <p id="error-msg" class="error-msg"></p>
-  </div>
-
-  <div id="letter-screen" class="screen hidden">
-    <div id="letter-card" class="letter-card">
-      <h2 id="letter-title"></h2>
-      <div id="letter-content" class="letter-content"></div>
-      <button class="back-btn" onclick="goHome()">처음으로</button>
-    </div>
-  </div>
-
-  <div id="admin-screen" class="screen hidden">
-    <div class="admin-box">
-      <h1>관리자 페이지</h1>
-      <p class="admin-desc">비밀번호를 누르면 편지 내용, 편지지, 배경화면을 수정할 수 있습니다.</p>
-      <div class="admin-actions">
-        <button onclick="createNewLetter()">+ 새 편지 추가</button>
-        <button class="back-btn" onclick="goHome()">메인으로 나가기</button>
-      </div>
-      <div id="letter-list" class="letter-list"></div>
-
-      <div id="editor-box" class="editor-box hidden">
-        <h3>편지 편집</h3>
-        <label>비밀번호 (생일)
-          <input type="text" id="edit-pw" placeholder="예: 0315" />
-        </label>
-        <label>받는 사람 / 제목
-          <input type="text" id="edit-title" placeholder="예: ○○에게" />
-        </label>
-        <label>편지지 파일명 선택
-          <select id="edit-paper">
-            <option value="paper1.png.jpg">편지지 1</option>
-            <option value="paper2.png.jpg">편지지 2</option>
-            <option value="paper3.png.jpg">편지지 3</option>
-          </select>
-        </label>
-        <label>배경화면 파일명 선택
-          <select id="edit-bg">
-            <option value="bg1.jpg.jpg">배경화면 1</option>
-            <option value="bg2.jpg.jpg">배경화면 2</option>
-          </select>
-        </label>
-        <label>편지 내용
-          <textarea id="edit-content" rows="7" placeholder="여기에 편지 내용을 쓰세요"></textarea>
-        </label>
-        <div class="editor-buttons">
-          <button onclick="saveLetter()">저장하기</button>
-          <button class="danger-btn" onclick="deleteLetter()">삭제하기</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const ADMIN_PW = "0514";
-    const STORAGE_KEY = "year_end_letters_v1";
-
-    const DEFAULT_LETTERS = [
-      {
-        pw: "0315",
-        title: "예시 편지",
-        content: "올 한 해도 정말 고마웠어!\n새해에도 좋은 일만 가득하자.",
-        paper: "paper1.png.jpg",
-        bg: "bg1.jpg.jpg",
-        read: false
-      }
-    ];
-
-    let letters = loadLetters();
-    let editingIndex = null;
-
-    function loadLetters() {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      return saved ? JSON.parse(saved) : DEFAULT_LETTERS;
-    }
-
-    function saveToStorage() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(letters));
-    }
-
-    function toggleBgm() {
-      const bgm = document.getElementById("bgm");
-      const btn = document.getElementById("bgm-btn");
-      if (bgm.paused) {
-        bgm.play().catch(() => alert("bgm.mp3.mp3 파일이 저장소에 있는지 확인해주세요!"));
-        btn.textContent = "🔇 음악 끄기";
-      } else {
-        bgm.pause();
-        btn.textContent = "🎵 음악 켜기";
-      }
-    }
-
-    function showScreen(id) {
-      document.getElementById("main-screen").classList.add("hidden");
-      document.getElementById("letter-screen").classList.add("hidden");
-      document.getElementById("admin-screen").classList.add("hidden");
-      document.getElementById(id).classList.remove("hidden");
-    }
-
-    function goHome() {
-      document.body.style.backgroundImage = "none";
-      document.getElementById("pw-input").value = "";
-      document.getElementById("error-msg").textContent = "";
-      showScreen("main-screen");
-    }
-
-    function openLetter() {
-      const inputPw = document.getElementById("pw-input").value.trim();
-      const errorMsg = document.getElementById("error-msg");
-
-      if (!inputPw) {
-        errorMsg.textContent = "생일을 입력해주세요.";
-        return;
-      }
-
-      if (inputPw === ADMIN_PW) {
-        renderAdminList();
-        document.getElementById("editor-box").classList.add("hidden");
-        showScreen("admin-screen");
-        return;
-      }
-
-      const found = letters.find((item) => item.pw === inputPw);
-      if (!found) {
-        errorMsg.textContent = "일치하는 편지가 없습니다. 생일을 다시 확인해주세요.";
-        return;
-      }
-
-      found.read = true;
-      saveToStorage();
-
-      document.body.style.backgroundImage = `url('${found.bg}')`;
-      document.getElementById("letter-card").style.backgroundImage = `url('${found.paper}')`;
-      document.getElementById("letter-title").textContent = found.title;
-      document.getElementById("letter-content").textContent = found.content;
-      showScreen("letter-screen");
-    }
-
-    function renderAdminList() {
-      const listEl = document.getElementById("letter-list");
-      listEl.innerHTML = "";
-      letters.forEach((item, index) => {
-        const row = document.createElement("div");
-        row.className = "letter-item";
-        row.onclick = () => openEditor(index);
-        const statusBadge = item.read
-          ? `<span class="badge-read">읽음</span>`
-          : `<span class="badge-unread">안 읽음</span>`;
-        row.innerHTML = `<div><strong>${item.pw}</strong> — ${item.title}</div>${statusBadge}`;
-        listEl.appendChild(row);
-      });
-    }
-
-    function createNewLetter() {
-      editingIndex = null;
-      document.getElementById("edit-pw").value = "";
-      document.getElementById("edit-title").value = "";
-      document.getElementById("edit-paper").value = "paper1.png.jpg";
-      document.getElementById("edit-bg").value = "bg1.jpg.jpg";
-      document.getElementById("edit-content").value = "";
-      document.getElementById("editor-box").classList.remove("hidden");
-    }
-
-    function openEditor(index) {
-      editingIndex = index;
-      const item = letters[index];
-      document.getElementById("edit-pw").value = item.pw;
-      document.getElementById("edit-title").value = item.title;
-      document.getElementById("edit-paper").value = item.paper;
-      document.getElementById("edit-bg").value = item.bg;
-      document.getElementById("edit-content").value = item.content;
-      document.getElementById("editor-box").classList.remove("hidden");
-    }
-
-    function saveLetter() {
-      const pw = document.getElementById("edit-pw").value.trim();
-      const title = document.getElementById("edit-title").value.trim();
-      const paper = document.getElementById("edit-paper").value;
-      const bg = document.getElementById("edit-bg").value;
-      const content = document.getElementById("edit-content").value;
-
-      if (!pw || !title) {
-        alert("비밀번호(생일)와 제목은 꼭 입력해주세요!");
-        return;
-      }
-
-      const newData = {
-        pw, title, paper, bg, content,
-        read: editingIndex !== null ? letters[editingIndex].read : false
-      };
-
-      if (editingIndex === null) {
-        letters.push(newData);
-      } else {
-        letters[editingIndex] = newData;
-      }
-
-      saveToStorage();
-      renderAdminList();
-      alert("저장되었습니다!");
-    }
-
-    function deleteLetter() {
-      if (editingIndex === null) return;
-      if (!confirm("이 편지를 정말 삭제할까요?")) return;
-      letters.splice(editingIndex, 1);
-      saveToStorage();
-      renderAdminList();
-      document.getElementById("editor-box").classList.add("hidden");
-    }
-  </script>
-</body>
-</html>
-<script type="module"const firebaseConfig = {
-  apiKey: "AIzaSyCwe6rYxIqByShBkk3MlAW1ALYnR5eHtIM",
-  authDomain: "letter-9b000.firebaseapp.com",
-  projectId: "letter-9b000",
-  storageBucket: "letter-9b000.firebasestorage.app",
-  messagingSenderId: "821775693105",
-  appId: "1:821775693105:web:70e53488f1344773332c10"
-};
->
+<audio id="bgm" src="bgm.mp3.mp3" loop></audio><button id="bgm-btn" class="bgm-btn" onclick="toggleBgm()">🎵 음악 켜기</button>
+<div id="main-screen" class="screen">
+<img src="title.png" alt="연말 편지" class="title-img" onerror="this.style.display='none';document.getElementById('fallback-title').style.display='block'">
+<h1 id="fallback-title" class="fallback-title" style="display:none">🎄 연말 편지</h1>
+<p class="subtitle">생일을 입력하여 편지를 여시오</p>
+<div class="input-box"><input id="pw-input" type="text" placeholder="예: 0315" maxlength="8" onkeydown="if(event.key==='Enter')openLetter()"><button onclick="openLetter()">편지 열기</button></div>
+<p id="error-msg" class="error-msg"></p><button class="back-btn" onclick="showScreen('login-screen')">관리자 로그인</button>
+</div>
+<div id="letter-screen" class="screen hidden"><div id="letter-card" class="letter-card"><h2 id="letter-title"></h2><div id="letter-content" class="letter-content"></div><button class="back-btn" onclick="goHome()">처음으로</button></div></div>
+<div id="login-screen" class="screen hidden"><div class="login-box"><h2>관리자 로그인</h2><label>이메일<input class="login-input" id="admin-email" type="email" autocomplete="username" placeholder="관리자 이메일"></label><label>비밀번호<input class="login-input" id="admin-password" type="password" autocomplete="current-password" placeholder="비밀번호" onkeydown="if(event.key==='Enter')loginAdmin()"></label><p id="login-error" class="error-msg"></p><button onclick="loginAdmin()">로그인</button> <button class="back-btn" onclick="goHome()">돌아가기</button></div></div>
+<div id="admin-screen" class="screen hidden"><div class="admin-box"><h1>관리자 페이지</h1><p class="admin-desc">편지를 추가하고 수정할 수 있습니다.</p><div class="admin-actions"><button onclick="createNewLetter()">+ 새 편지 추가</button><button class="back-btn" onclick="logoutAdmin()">로그아웃</button><button class="back-btn" onclick="goHome()">메인으로</button></div><div id="letter-list" class="letter-list"></div><div id="editor-box" class="editor-box hidden"><h3>편지 편집</h3><label>비밀번호 (생일)<input id="edit-pw" type="text" placeholder="예: 0315" maxlength="8"></label><label>받는 사람 / 제목<input id="edit-title" type="text" placeholder="예: ○○에게"></label><label>편지지<select id="edit-paper"><option>paper1.png.jpg</option><option>paper2.png.jpg</option><option>paper3.png.jpg</option></select></label><label>배경화면<select id="edit-bg"><option>bg1.jpg.jpg</option><option>bg2.jpg.jpg</option></select></label><label>편지 내용<textarea id="edit-content" rows="7"></textarea></label><div class="editor-buttons"><button onclick="saveLetter()">저장하기</button><button class="danger-btn" onclick="deleteLetter()">삭제하기</button></div></div></div></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {getFirestore,collection,doc,getDocs,setDoc,deleteDoc,query,orderBy} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import {getFunctions,httpsCallable} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js";
+const firebaseConfig={apiKey:"AIzaSyCwe6rYxIqByShBkk3MlAW1ALYnR5eHtIM",authDomain:"letter-9b000.firebaseapp.com",projectId:"letter-9b000",storageBucket:"letter-9b000.firebasestorage.app",messagingSenderId:"821775693105",appId:"1:821775693105:web:70e53488f1344773332c10"};
+const ADMIN_EMAIL="smileyawn514@gmail.com";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),functions=getFunctions(app,"asia-northeast3");
+const fetchLetter=httpsCallable(functions,"fetchLetterByBirthday");
+let letters=[],editingId=null;
+const $=id=>document.getElementById(id);
+window.toggleBgm=()=>{const a=$("bgm"),b=$("bgm-btn");if(a.paused){a.play().catch(()=>alert("음악 파일을 확인해주세요."));b.textContent="🔇 음악 끄기"}else{a.pause();b.textContent="🎵 음악 켜기"}};
+window.showScreen=id=>{["main-screen","letter-screen","login-screen","admin-screen"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden")};
+window.goHome=()=>{$("pw-input").value="";$("error-msg").textContent="";document.body.style.backgroundImage="none";showScreen("main-screen")};
+window.openLetter=async()=>{const code=$("pw-input").value.trim();$("error-msg").textContent="";if(!code){$("error-msg").textContent="생일을 입력해주세요.";return}try{const result=await fetchLetter({birthday:code});const item=result.data;if(!item||!item.title){$("error-msg").textContent="일치하는 편지가 없습니다. 생일을 다시 확인해주세요.";return}document.body.style.backgroundImage="url('"+item.bg+"')";$("letter-card").style.backgroundImage="url('"+item.paper+"')";$("letter-title").textContent=item.title;$("letter-content").textContent=item.content;showScreen("letter-screen")}catch(e){$("error-msg").textContent=e.code==="functions/not-found"?"일치하는 편지가 없습니다. 생일을 다시 확인해주세요.":"편지를 불러오지 못했어요. 잠시 후 다시 시도해주세요.";console.error(e)}};
+window.loginAdmin=async()=>{const email=$("admin-email").value.trim().toLowerCase(),password=$("admin-password").value;$("login-error").textContent="";if(email!==ADMIN_EMAIL){$("login-error").textContent="관리자 이메일을 확인해주세요.";return}try{await signInWithEmailAndPassword(auth,email,password)}catch(e){$("login-error").textContent="로그인에 실패했어요. 이메일과 비밀번호를 확인해주세요."}};
+onAuthStateChanged(auth,async user=>{if(user&&user.email?.toLowerCase()===ADMIN_EMAIL){showScreen("admin-screen");await loadLetters()}else if(user){await signOut(auth);showScreen("main-screen")}});
+window.logoutAdmin=async()=>{await signOut(auth);showScreen("main-screen")};
+async function loadLetters(){const snap=await getDocs(query(collection(db,"letters"),orderBy("title")));letters=snap.docs.map(d=>({id:d.id,...d.data()}));renderAdminList()}
+function renderAdminList(){const el=$("letter-list");el.replaceChildren();letters.forEach(item=>{const row=document.createElement("div");row.className="letter-item";const label=document.createElement("span");label.textContent=item.id+" — "+item.title;const badge=document.createElement("span");badge.className=item.read?"badge-read":"badge-unread";badge.textContent=item.read?"읽음":"안 읽음";row.append(label,badge);row.onclick=()=>openEditor(item.id);el.append(row)})}
+window.createNewLetter=()=>{editingId=null;$("edit-pw").value="";$("edit-title").value="";$("edit-paper").value="paper1.png.jpg";$("edit-bg").value="bg1.jpg.jpg";$("edit-content").value="";$("editor-box").classList.remove("hidden")};
+function openEditor(id){editingId=id;const x=letters.find(a=>a.id===id);$("edit-pw").value=x.id;$("edit-pw").disabled=true;$("edit-title").value=x.title;$("edit-paper").value=x.paper;$("edit-bg").value=x.bg;$("edit-content").value=x.content;$("editor-box").classList.remove("hidden")}
+window.saveLetter=async()=>{const id=$("edit-pw").value.trim(),title=$("edit-title").value.trim(),paper=$("edit-paper").value,bg=$("edit-bg").value,content=$("edit-content").value;if(!/^\d{4,8}$/.test(id)||!title){alert("생일 비밀번호는 숫자 4~8자리, 제목은 필수입니다.");return}try{const old=letters.find(x=>x.id===id);await setDoc(doc(db,"letters",id),{title,paper,bg,content,read:old?.read??false,updatedAt:new Date()});$("edit-pw").disabled=false;$("editor-box").classList.add("hidden");await loadLetters();alert("저장되었습니다.")}catch(e){alert("저장에 실패했어요. Firebase 보안 규칙을 확인해주세요.");console.error(e)}};
+window.deleteLetter=async()=>{if(!editingId||!confirm("이 편지를 삭제할까요?"))return;try{await deleteDoc(doc(db,"letters",editingId));editingId=null;$("edit-pw").disabled=false;$("editor-box").classList.add("hidden");await loadLetters()}catch(e){alert("삭제에 실패했어요.")}};
+</script></body></html>
