@@ -10,7 +10,7 @@ exports.fetchLetterByBirthday = onCall(
   { region: "asia-northeast3", enforceAppCheck: true },
   async (request) => {
     const birthday = String(request.data?.birthday || "").trim();
-    if (!/^\\d{4,8}$/.test(birthday)) {
+    if (!/^\d{4,8}$/.test(birthday)) {
       throw new HttpsError("invalid-argument", "Invalid birthday code.");
     }
     const ref = db.collection("letters").doc(birthday);
