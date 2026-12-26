@@ -66,7 +66,7 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {getFirestore,collection,doc,getDoc,getDocs,setDoc,deleteDoc,updateDoc,serverTimestamp,query,orderBy} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyCwe6rYxIqByShBkk3MlAW1ALYnR5eHtIM",authDomain:"letter-9b000.firebaseapp.com",projectId:"letter-9b000",storageBucket:"letter-9b000.firebasestorage.app",messagingSenderId:"821775693105",appId:"1:821775693105:web:70e53488f1344773332c10"};
-const ADMIN_EMAIL="smileyawn514@gmail.com";
+const ADMIN_EMAIL="smilecheese514@gmail.com";
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 let letters=[],editingId=null;
 const $=id=>document.getElementById(id);
