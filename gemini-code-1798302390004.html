@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>연말 편지</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 배경 음악 (자동재생이 막힐 수 있어 버튼으로 켜고 끌 수 있게 배치) -->
+  <audio id="bgm" src="bgm.mp3" loop></audio>
+  <button id="bgm-btn" class="bgm-btn" onclick="toggleBgm()">🎵 음악 켜기</button>
+
+  <!-- 1. 메인 화면 (생일 입력) -->
+  <div id="main-screen" class="screen">
+    <img src="title.png" alt="연말 편지" class="title-img" />
+    <p class="subtitle">생일을 입력하여 편지를 여시오</p>
+
+    <div class="input-box">
+      <input type="text" id="pw-input" placeholder="예: 0315" maxlength="8" />
+      <button onclick="openLetter()">편지 열기</button>
+    </div>
+    <p id="error-msg" class="error-msg"></p>
+  </div>
+
+  <!-- 2. 편지 보기 화면 -->
+  <div id="letter-screen" class="screen hidden">
+    <div id="letter-card" class="letter-card">
+      <h2 id="letter-title"></h2>
+      <div id="letter-content" class="letter-content"></div>
+      <button class="back-btn" onclick="goHome()">처음으로</button>
+    </div>
+  </div>
+
+  <!-- 3. 관리자 페이지 (0514 입력 시 진입) -->
+  <div id="admin-screen" class="screen hidden">
+    <div class="admin-box">
+      <h1>관리자 페이지</h1>
+      <p class="admin-desc">비밀번호를 누르면 편지 내용, 편지지, 배경화면을 수정할 수 있습니다.</p>
+
+      <div class="admin-actions">
+        <button onclick="createNewLetter()">+ 새 편지 추가</button>
+        <button class="back-btn" onclick="goHome()">메인으로 나가기</button>
+      </div>
+
+      <!-- 비밀번호 리스트 -->
+      <div id="letter-list" class="letter-list"></div>
+
+      <!-- 편집 영역 -->
+      <div id="editor-box" class="editor-box hidden">
+        <h3>편지 편집</h3>
+        <label>비밀번호 (생일)
+          <input type="text" id="edit-pw" placeholder="예: 0315" />
+        </label>
+        <label>받는 사람 / 제목
+          <input type="text" id="edit-title" placeholder="예: ○○에게" />
+        </label>
+        <label>편지지 선택
+          <select id="edit-paper">
+            <option value="paper1.png">편지지 1 (paper1.png)</option>
+            <option value="paper2.png">편지지 2 (paper2.png)</option>
+            <option value="paper3.png">편지지 3 (paper3.png)</option>
+          </select>
+        </label>
+        <label>배경화면 선택
+          <select id="edit-bg">
+            <option value="bg1.jpg">배경화면 1 (bg1.jpg)</option>
+            <option value="bg2.jpg">배경화면 2 (bg2.jpg)</option>
+          </select>
+        </label>
+        <label>편지 내용
+          <textarea id="edit-content" rows="7" placeholder="여기에 편지 내용을 쓰세요"></textarea>
+        </label>
+        <div class="editor-buttons">
+          <button onclick="saveLetter()">저장하기</button>
+          <button class="danger-btn" onclick="deleteLetter()">삭제하기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
